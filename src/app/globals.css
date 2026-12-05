@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* ============================================================
+ * Theme – tông đỏ đô / vàng kim
+ * ============================================================ */
+@theme {
+  --color-wine: #6b0f1a;
+  --color-wine-2: #8c1d2c;
+  --color-wine-dark: #3e0710;
+  --color-gold: #b8935a;
+  --color-gold-soft: #e3cfa6;
+  --color-ink: #3d1a20;
+  --color-muted: #8a6a6c;
+  --color-paper: #fffaf6;
+  --color-blush: #e6d4cf;
+  --color-linen: #fdf8f5;
+  --color-film: #241014;
+  --color-film-edge: #3a1a1f;
+
+  --font-soft: "Quicksand Variable", "Segoe UI", sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Các chuyển động lặp vô hạn (nhẹ, chạy bằng CSS) */
+  --animate-film-roll: film-roll 18s linear infinite;
+  --animate-marquee: marquee 22s linear infinite;
+  --animate-blink: blink 1s steps(1) infinite;
+  --animate-spin-slow: spin 4s linear infinite;
+
+  @keyframes film-roll {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-50% - 6px)); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+/* ============================================================
+ * Utilities riêng cho thiệp
+ * ============================================================ */
+
+/* Nền lụa hồng kem */
+@utility bg-silk {
+  background:
+    radial-gradient(120% 60% at 110% 5%, rgba(255, 250, 246, 0.95) 0 20%, transparent 45%),
+    radial-gradient(90% 40% at -20% 25%, rgba(214, 180, 176, 0.45) 0 15%, transparent 50%),
+    linear-gradient(160deg, #fbf4f0 0%, #efdfda 18%, #fcf7f4 30%, #e8d3cd 44%, #faf2ee 56%, #eddcd6 70%, #fdf8f5 84%, #efe0db 100%);
+}
+/* Vân sáng của lụa */
+@utility bg-silk-sheen {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 140px, rgba(255, 255, 255, 0.75) 170px, transparent 220px),
+    repeating-linear-gradient(65deg, transparent 0 220px, rgba(160, 110, 105, 0.16) 260px, transparent 320px);
+}
+/* Dải băng đuôi nhọn */
+@utility clip-sash {
+  clip-path: polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+}
+/* Lỗ phim */
+@utility film-holes {
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-film) 0 6px,
+    #f1e3d3 6px 12px,
+    var(--color-film) 12px 18px
+  );
+}
+/* Đĩa nhạc */
+@utility bg-disc {
+  background: radial-gradient(
+    circle,
+    #fffaf6 0 26%,
+    var(--color-wine-2) 27% 62%,
+    var(--color-wine-dark) 63%
+  );
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+@utility writing-vertical {
+  writing-mode: vertical-rl;
+}
+
+/* ============================================================
+ * Base
+ * ============================================================ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-variant-numeric: lining-nums;
+  }
+  img {
+    color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
