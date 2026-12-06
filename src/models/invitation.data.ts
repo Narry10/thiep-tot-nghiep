@@ -30,7 +30,7 @@ export const invitationData: Invitation = {
   heroSubtitle: "Hành trình thanh xuân",
   typingLines: ["MỖI KẾT THÚC", "LÀ MỘT KHỞI ĐẦU MỚI..."],
 
-  heroPhoto: { src: "/images/g-full.jpg", alt: "Ảnh tốt nghiệp", position: "center 20%" },
+  heroPhoto: { src: "/images/g-full.jpg", alt: "Ảnh tốt nghiệp", position: "30% 20%" },
   fullPhoto: { src: "/images/g-hero.jpg", alt: "", position: "center 25%" },
 
   filmLabel: "P5 PLUS · 19 · 20 · 21",

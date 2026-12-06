@@ -5,13 +5,18 @@ import { motion } from "motion/react";
 interface SashProps {
   name: string;
   lines: string[];
+  className?: string;
 }
 
 /** Dải băng đỏ đô thả xuống */
-export function Sash({ name, lines }: SashProps) {
+export function Sash({
+  name,
+  lines,
+  className = "top-[42px] left-5 h-[450px] w-[104px]",
+}: SashProps) {
   return (
     <motion.div
-      className="absolute top-[42px] left-5 z-[3] flex h-[450px] w-[104px] origin-top flex-col items-center bg-linear-to-r from-wine-dark via-wine-2 to-wine drop-shadow-[0_10px_20px_rgba(62,7,16,.35)] clip-sash"
+      className={`absolute z-[3] flex origin-top flex-col items-center bg-linear-to-r from-wine-dark via-wine-2 to-wine drop-shadow-[0_10px_20px_rgba(62,7,16,.35)] clip-sash ${className ?? ""}`}
       initial={{ scaleY: 0, opacity: 0 }}
       animate={{ scaleY: 1, opacity: 1 }}
       transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1], delay: 0.2 }}
@@ -19,7 +24,7 @@ export function Sash({ name, lines }: SashProps) {
       <div className="absolute inset-x-2 top-2 bottom-0 border-[1.2px] border-b-0 border-gold-soft clip-sash" />
 
       <motion.div
-        className="mt-[54px] font-soft text-[25px] font-semibold tracking-[5px] whitespace-nowrap text-[#fbf1e4] writing-vertical"
+        className="mt-10 font-soft text-[16px] font-semibold tracking-[3px] whitespace-nowrap text-[#fbf1e4] writing-vertical md:mt-[54px] md:text-[25px] md:tracking-[5px]"
         initial={{ opacity: 0, y: -16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 1 }}
@@ -28,7 +33,7 @@ export function Sash({ name, lines }: SashProps) {
       </motion.div>
 
       <motion.div
-        className="mt-5 px-2.5 text-center text-[7px] leading-[1.5] font-semibold tracking-[.3px] whitespace-nowrap text-gold-soft"
+        className="mt-5 px-1 text-center text-[7px] leading-[1.5] font-semibold tracking-[.3px] whitespace-normal text-gold-soft md:px-2.5 md:whitespace-nowrap"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8, delay: 1.3 }}
