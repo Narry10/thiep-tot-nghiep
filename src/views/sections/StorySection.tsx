@@ -4,7 +4,7 @@ import { Reveal } from "../components/Reveal";
 export function StorySection({ story }: { story: Story }) {
   return (
     <section className="relative z-[2] px-[22px] pt-[70px] pb-[30px]">
-      <Reveal className="rounded-[22px] bg-paper px-[26px] py-9 shadow-[0_18px_40px_rgba(62,7,16,.12),0_2px_6px_rgba(62,7,16,.06)] md:px-12 md:py-12">
+      <Reveal className="rounded-[22px] bg-paper px-[26px] py-9 md:px-12 md:py-12">
         <h3 className="text-center font-script text-[28px] leading-[1.25] font-normal text-balance text-wine">
           {story.title}
         </h3>

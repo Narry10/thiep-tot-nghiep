@@ -47,7 +47,6 @@ export function YouthSection({ filmLabel, filmLoop, photo, title }: YouthSection
           { top: 62, amp: 22, seed: TORN_SEEDS.youthFront, fill: "#fdf8f5" },
         ]}
         className="absolute inset-x-0 -bottom-10 z-[3] h-[250px]"
-        svgClassName="drop-shadow-[0_-6px_10px_rgba(62,7,16,.2)]"
       />
 
       <Reveal className="absolute right-[26px] bottom-[108px] z-[4] font-script text-[66px] leading-none text-wine">

@@ -21,7 +21,6 @@ export function AlbumSection({ photos }: { photos: Photo[] }) {
         height={40}
         layers={[{ top: 18, amp: 16, seed: TORN_SEEDS.albumTop, fill: "#fdf8f5" }]}
         className="pointer-events-none relative z-[3] h-[38px]"
-        svgClassName="drop-shadow-[0_-4px_6px_rgba(62,7,16,.13)]"
       />
 
       <section className="relative z-[2] bg-linen pt-[18px] pb-[26px] text-center">
@@ -45,7 +44,7 @@ export function AlbumSection({ photos }: { photos: Photo[] }) {
                 <motion.div
                   key={i}
                   ref={setSlideRef(i)}
-                  className="aspect-[3/4] flex-[0_0_76%] md:flex-[0_0_300px] snap-center rounded-[28px] bg-paper p-[7px] shadow-[0_16px_34px_rgba(62,7,16,.18),0_0_0_1px_rgba(184,147,90,.3)]"
+                  className="aspect-[3/4] flex-[0_0_76%] md:flex-[0_0_300px] snap-center rounded-[28px] bg-paper p-[7px] ring-1 ring-gold/30"
                   initial={false}
                   animate={{
                     scale: on ? 1 : 0.88,
@@ -94,7 +93,7 @@ export function AlbumSection({ photos }: { photos: Photo[] }) {
         height={40}
         layers={[{ top: 18, amp: 16, seed: TORN_SEEDS.albumBottom, fill: "#fdf8f5" }]}
         className="pointer-events-none relative z-[3] h-[38px]"
-        svgClassName="-scale-y-100 drop-shadow-[0_-4px_6px_rgba(62,7,16,.13)]"
+        svgClassName="-scale-y-100"
       />
     </>
   );

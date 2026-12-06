@@ -16,7 +16,7 @@ export function Sash({
 }: SashProps) {
   return (
     <motion.div
-      className={`absolute z-[3] flex origin-top flex-col items-center bg-linear-to-r from-wine-dark via-wine-2 to-wine drop-shadow-[0_10px_20px_rgba(62,7,16,.35)] clip-sash ${className ?? ""}`}
+      className={`absolute z-[3] flex origin-top flex-col items-center bg-linear-to-r from-wine-dark via-wine-2 to-wine clip-sash ${className ?? ""}`}
       initial={{ scaleY: 0, opacity: 0 }}
       animate={{ scaleY: 1, opacity: 1 }}
       transition={{ duration: 1.1, ease: [0.2, 0.8, 0.2, 1], delay: 0.2 }}

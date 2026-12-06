@@ -15,7 +15,6 @@ export function FooterSection({ messages, groups }: FooterSectionProps) {
         height={40}
         layers={[{ top: 16, amp: 14, seed: TORN_SEEDS.footer, fill: "#3e0710" }]}
         className="pointer-events-none relative z-[3] -mb-px h-[30px]"
-        svgClassName="drop-shadow-[0_-4px_6px_rgba(62,7,16,.13)]"
       />
       <footer className="relative z-[5] overflow-hidden bg-wine-dark py-[13px] whitespace-nowrap text-gold-soft">
         <div className="inline-flex animate-marquee text-[13px] font-semibold tracking-[.5px]">

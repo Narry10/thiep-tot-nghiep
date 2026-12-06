@@ -14,7 +14,6 @@ export function FullPhotoSection({ photo }: { photo: Photo }) {
         height={70}
         layers={[{ top: 18, amp: 16, seed: TORN_SEEDS.fullPhoto, fill: "#fbf4f0" }]}
         className="relative z-[2] -mt-[46px] h-[70px]"
-        svgClassName="drop-shadow-[0_-4px_6px_rgba(62,7,16,.14)]"
       />
     </>
   );

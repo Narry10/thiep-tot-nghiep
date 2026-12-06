@@ -8,14 +8,21 @@ import { AlbumSection } from "./sections/AlbumSection";
 import { CountdownSection } from "./sections/CountdownSection";
 import { FooterSection } from "./sections/FooterSection";
 import { MusicButton } from "./components/MusicButton";
+import { Typewriter } from "./components/Typewriter";
 
 export function InvitationView({ vm }: { vm: InvitationViewModel }) {
   return (
     <>
-      <main className="relative mx-auto max-w-[480px] overflow-hidden bg-silk shadow-[0_0_40px_rgba(62,7,16,.12)] md:max-w-[620px] lg:max-w-[680px]">
+      <main className="relative mx-auto max-w-[480px] overflow-hidden bg-silk md:max-w-[620px] lg:max-w-[680px]">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-silk-sheen opacity-55" />
 
         <HeroSection vm={vm} />
+
+        {/* Dải chữ chạy giữa hai section – chiều cao cố định để hiệu ứng gõ chữ không làm vỡ bố cục */}
+        <div className="relative flex h-[120px] shrink-0 items-center justify-center bg-[#fbf4f0] px-6">
+          <Typewriter lines={vm.typingLines} className="mt-0 text-[17px] text-wine" />
+        </div>
+
         <InviteSection event={vm.event} />
         <FullPhotoSection photo={vm.fullPhoto} />
         <YouthSection
