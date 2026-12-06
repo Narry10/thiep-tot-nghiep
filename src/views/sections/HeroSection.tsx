@@ -71,7 +71,7 @@ export function HeroSection({ vm }: { vm: InvitationViewModel }) {
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-linear-to-t from-black/55 to-transparent px-4 pt-16 pb-5">
           <Typewriter
             lines={vm.typingLines}
-            className="min-h-0 text-[clamp(11px,3.2vw,14px)] tracking-[1.5px] text-paper"
+            className="min-h-0 text-[clamp(9px,2.6vw,13px)] tracking-[1px] text-paper"
           />
         </div>
       </Reveal>
