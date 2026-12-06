@@ -6,7 +6,7 @@ import type { Invitation } from "./invitation.model";
 
 export const invitationData: Invitation = {
   graduate: {
-    name: "BÙI HỮU GIANG",
+    name: "BÙI HẬU GIANG",
     cohort: "K28",
     major: "NGÔN NGỮ HÀN",
     school: "ĐẠI HỌC DUY TÂN",
@@ -20,10 +20,10 @@ export const invitationData: Invitation = {
     monthLabel: "THÁNG 12",
     yearLabel: "NĂM 2026",
     headerDate: "26 · 12 · 2026",
-    venueLines: ["Hội trường", "Đại học Duy Tân"],
-    address: "(254 Nguyễn Văn Linh, Thanh Khê, Đà Nẵng)",
+    venueLines: ["Cơ sở 03 Quang Trung", "Đại học Duy Tân"],
+    address: "(15 Quang Trung, Hải Châu, Đà Nẵng)",
     mapUrl:
-      "https://www.google.com/maps/search/?api=1&query=%C4%90%E1%BA%A1i%20h%E1%BB%8Dc%20Duy%20T%C3%A2n%2C%20254%20Nguy%E1%BB%85n%20V%C4%83n%20Linh%2C%20%C4%90%C3%A0%20N%E1%BA%B5ng",
+      "https://www.google.com/maps/dir/16.0747456,108.1554788/C%C6%A1+s%E1%BB%9F+3+Quang+Trung+DTU,+15+Quang+Trung,+H%E1%BA%A3i+Ch%C3%A2u,+%C4%90%C3%A0+N%E1%BA%B5ng+550000,+Vi%E1%BB%87t+Nam/@16.0774528,108.1482732,13z/data=!3m1!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x314219ceaea9a141:0x1d2a4f713e1c9d08!2m2!1d108.2230281!2d16.075121?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
   },
 
   heroTitle: "TỐT NGHIỆP",
