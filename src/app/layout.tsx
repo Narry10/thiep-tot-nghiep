@@ -3,6 +3,7 @@ import "@fontsource-variable/quicksand";
 import "@fontsource/great-vibes";
 import "./globals.css";
 import { MotionProvider } from "@/views/providers/MotionProvider";
+import { FirebaseProvider } from "@/views/providers/FirebaseProvider";
 
 export const metadata: Metadata = {
   title: "Thư mời Lễ Tốt Nghiệp – Bùi Hữu Giang",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="vi">
       <body className="min-h-svh bg-silk font-soft text-ink antialiased">
         <MotionProvider>{children}</MotionProvider>
+        <FirebaseProvider />
       </body>
     </html>
   );
