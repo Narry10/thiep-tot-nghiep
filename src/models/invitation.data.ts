@@ -70,5 +70,5 @@ export const invitationData: Invitation = {
     "Hẹn gặp bạn vào ngày vui của mình nhé!",
   ],
   countdownDoneText: "Hẹn gặp bạn hôm ấy!",
-  musicUrl: "",
+  musicUrl: "/music/bg.mp3",
 };

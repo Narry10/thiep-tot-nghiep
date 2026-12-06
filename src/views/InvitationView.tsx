@@ -7,7 +7,7 @@ import { StorySection } from "./sections/StorySection";
 import { AlbumSection } from "./sections/AlbumSection";
 import { CountdownSection } from "./sections/CountdownSection";
 import { FooterSection } from "./sections/FooterSection";
-import { MusicButton } from "./components/MusicButton";
+import { FloatingNav } from "./components/FloatingNav";
 
 export function InvitationView({ vm }: { vm: InvitationViewModel }) {
   return (
@@ -30,7 +30,7 @@ export function InvitationView({ vm }: { vm: InvitationViewModel }) {
         <CountdownSection isoDate={vm.event.isoDate} doneText={vm.countdownDoneText} />
         <FooterSection messages={vm.footerMessages} groups={vm.marqueeGroups} />
       </main>
-      <MusicButton url={vm.musicUrl} />
+      <FloatingNav musicUrl={vm.musicUrl} />
     </>
   );
 }
