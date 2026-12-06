@@ -3,14 +3,13 @@ import type { InvitationViewModel } from "@/viewmodels/invitation.viewmodel";
 import { Reveal } from "../components/Reveal";
 import { Sash } from "../components/Sash";
 import { CoverImage } from "../components/CoverImage";
-import { TornEdge } from "../components/TornEdge";
-import { TORN_SEEDS } from "@/viewmodels/invitation.viewmodel";
+import { Typewriter } from "../components/Typewriter";
 
-/* Layout theo mẫu (giữ nguyên màu và tiêu đề của thương hiệu):
+/* Layout section 1:
  * - Thanh header đỏ đô ở trên cùng (tên thư mời + ngày).
- * - Khối tiêu đề căn giữa phía dưới header.
- * - Ảnh bo góc full-width chiếm phần còn lại của màn hình.
- * - Băng rôn tên đè ở góc trên-trái, bắt đầu ngay dưới header. */
+ * - Cột chữ căn lề trái theo băng rôn, co giãn theo màn hình.
+ * - Ảnh bo góc full-width chiếm phần còn lại; dòng chữ chạy đè lên đáy ảnh
+ *   (có lớp tối nhẹ) để hình được hiển thị tối đa. */
 export function HeroSection({ vm }: { vm: InvitationViewModel }) {
   const { graduate, event } = vm;
 
@@ -31,11 +30,10 @@ export function HeroSection({ vm }: { vm: InvitationViewModel }) {
         className="top-[42px] left-[calc(0.75rem+5%)] h-[400px] w-[64px] md:top-[42px] md:left-[calc(1.25rem+5%)] md:h-[450px] md:w-[104px]"
       />
 
-      {/* Cột chữ dùng flex: chừa lề trái bằng đúng độ rộng băng rôn (mobile 76px, md 124px) */}
-      <div className="relative flex shrink-0 flex-col gap-2 pt-8 pb-6 pl-[84px] pr-[18px] md:pl-[124px]">
-        {/* Hàng ngang: logo thu nhỏ + tên ngành */}
-        <Reveal delay={0.12} className="flex flex-col upper items-center justify-center gap-3">
-          <div className="relative aspect-[823/242] w-[96px] shrink-0">
+      {/* Cột chữ: chừa lề trái bằng đúng độ rộng băng rôn (mobile 76px, md 124px) */}
+      <div className="relative flex shrink-0 flex-col gap-1 pt-4 pb-1 pl-[84px] pr-[18px] md:pl-[124px]">
+        <Reveal delay={0.12} className="flex flex-col items-center justify-center gap-2">
+          <div className="relative aspect-[823/242] w-[clamp(72px,24vw,96px)] shrink-0">
             <Image
               src={graduate.logo.src}
               alt={graduate.logo.alt}
@@ -45,37 +43,37 @@ export function HeroSection({ vm }: { vm: InvitationViewModel }) {
               className="object-contain"
             />
           </div>
-          <div className="font-soft text-[clamp(15px,4.4vw,20px)] leading-tight font-bold tracking-[1px] text-wine">
+          <div className="font-soft text-[clamp(14px,4.2vw,20px)] leading-tight font-bold tracking-[1px] text-wine">
             Ngôn ngữ Hàn Quốc
           </div>
         </Reveal>
         <Reveal
           delay={0.36}
-          className="self-center text-[12px] leading-none font-semibold tracking-[3px] text-muted"
+          className="self-center text-[clamp(10px,3vw,12px)] leading-none font-semibold tracking-[3px] text-muted"
         >
           K28 - 2026
         </Reveal>
         <Reveal
           delay={0.48}
-          className="self-center py-5 text-center font-script text-[60px] leading-none text-wine"
+          className="self-center py-1 text-center font-script text-[clamp(26px,7.4vw,40px)] leading-none whitespace-nowrap text-wine"
         >
           Mình đã tốt nghiệp
         </Reveal>
       </div>
 
-      {/* Ảnh full-width bo góc, chiếm phần còn lại của màn hình */}
+      {/* Ảnh full-width bo góc, chiếm phần còn lại; chữ chạy đè lên đáy ảnh */}
       <Reveal
         variant="zoom"
         delay={0.6}
         className="relative mt-5 min-h-0 flex-1 overflow-hidden rounded-[24px] bg-blush"
       >
         <CoverImage photo={vm.heroPhoto} priority />
-        {/* Mép giấy xé ở chân ảnh */}
-        <TornEdge
-          height={40}
-          layers={[{ top: 20, amp: 14, seed: TORN_SEEDS.heroPhoto, fill: "#fbf4f0" }]}
-          className="pointer-events-none absolute inset-x-0 -bottom-px z-[2] h-[38px]"
-        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] bg-linear-to-t from-black/55 to-transparent px-4 pt-16 pb-5">
+          <Typewriter
+            lines={vm.typingLines}
+            className="min-h-0 text-[clamp(11px,3.2vw,14px)] tracking-[1.5px] text-paper"
+          />
+        </div>
       </Reveal>
     </section>
   );
